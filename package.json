@@ -1,6 +1,6 @@
 {
   "name": "slate-editor",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "productName": "Slate",
   "main": "main.js",
@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "ace-builds": "^1.45.2",
+    "diff": "^8.0.4",
     "electron": "^39.8.10"
   }
 }

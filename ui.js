@@ -49,12 +49,12 @@ function create({path='',text='',enc='UTF-8',hash}={}){
  docs.push(d)
  mode(d,detect(d))
  d.eol=s.getDocument().getNewLineCharacter()
- s.on('change',()=>{scheduleDetect(d);dirty(d);queueMicrotask(()=>dirty(d));statusSoon()})
+ s.on('change',()=>{checkpoint();scheduleDetect(d);dirty(d);queueMicrotask(()=>dirty(d));statusSoon()})
  activate(d)
  return d
 }
 function dirty(d){
- const changed=!d.s.getUndoManager().isClean()||d.original!==d.enc||d.eol!==d.s.getDocument().getNewLineCharacter()
+ const changed=d.recovered||!d.s.getUndoManager().isClean()||d.original!==d.enc||d.eol!==d.s.getDocument().getNewLineCharacter()
  if(d.dirty!==changed){d.dirty=changed;refresh()}
 }
 async function open(path){
@@ -70,7 +70,7 @@ async function choose(folder=false){
  const paths=await call('choose',folder)
  if(folder&&paths.length){
  $('aside').hidden=false;$('#root').textContent=nameOf(paths[0]);resize()
- await tree(paths[0],$('#tree'),0)
+ await setWorkspace(paths[0])
  }else for(const path of paths)await run(()=>open(path))
 }
 async function tree(path,parent,depth){
@@ -97,7 +97,7 @@ async function save(d=current(),as=false){
  Object.assign(d,result);d.name=nameOf(d.path);d.original=enc
  if(as||!d.hasSaved)mode(d,detect(d))
  d.hasSaved=true
- if(text===d.s.getValue()){d.s.getUndoManager().markClean();d.eol=d.s.getDocument().getNewLineCharacter()}
+ if(text===d.s.getValue()){d.recovered=false;d.s.getUndoManager().markClean();d.eol=d.s.getDocument().getNewLineCharacter()}
  dirty(d);refresh();return !d.dirty
  }finally{busy=false}
 }
@@ -108,19 +108,18 @@ async function confirmClose(d){
 }
 async function closeDoc(d=current()){
  if(busy||!await confirmClose(d)||!docs.includes(d))return
+ if(d.path){closed.push(d.path);if(closed.length>20)closed.shift()}
  let i=docs.indexOf(d);docs.splice(i,1)
  let next=docs[Math.min(i,docs.length-1)]||create()
  for(let e of editors)if(e.session===d.s)attach(e,next)
  ed.focus();refresh()
+ if(ready&&recovery)await writeState()
 }
 let quitting=false
-host.listen('close',()=>run(async()=>{
- if(quitting||busy)return
- quitting=true
- try{for(let d of docs)if(!await confirmClose(d))return
- await call('quit')}finally{quitting=false}
-}))
+host.listen('close',()=>run(exitEditor))
+host.listen('additional',paths=>run(async()=>{for(const path of paths)await open(path)}))
 function refresh(){
+ checkpoint()
  let d=current();if(!d)return
  $('#title').textContent=d.path||d.name
  document.title=(d.dirty?'● ':'')+d.name+' — Slate'
@@ -195,9 +194,10 @@ dialog.onclose=()=>ed.focus()
 function language(){palette([['Automatic detection',()=>{let d=current();d.manual=false;mode(d,detect(d));refresh()}],...modes.modes.map(m=>[m.caption,()=>{current().manual=true;mode(current(),m);refresh()}])],'Select language')}
 function go(){palette([],'Go to line or line:column',v=>{let [l,c]=v.split(':').map(Number);if(l>0)ed.gotoLine(l,(c||1)-1,true)})}
 function indent(){palette([['Toggle soft tabs',()=>setting('useSoftTabs')],...[2,4,8].map(n=>['Tab width '+n,()=>setting('tabSize',n)])])}
-function eol(){let d=current();d.s.setNewLineMode(d.s.doc.getNewLineCharacter()==='\n'?'windows':'unix');dirty(d);queueMicrotask(()=>dirty(d));statusSoon()}
-function encoding(){palette(['UTF-8','UTF-8 BOM','UTF-16 LE','UTF-16 BE'].map(x=>[x,()=>{let d=current();d.enc=x;dirty(d);queueMicrotask(()=>dirty(d));statusSoon()}]),'Save with encoding')}
+function eol(){checkpoint();let d=current();d.s.setNewLineMode(d.s.doc.getNewLineCharacter()==='\n'?'windows':'unix');dirty(d);queueMicrotask(()=>dirty(d));statusSoon()}
+function encoding(){palette(['UTF-8','UTF-8 BOM','UTF-16 LE','UTF-16 BE'].map(x=>[x,()=>{let d=current();d.enc=x;checkpoint();dirty(d);queueMicrotask(()=>dirty(d));statusSoon()}]),'Save with encoding')}
 function mark(){
+ checkpoint()
  let row=ed.getCursorPosition().row,s=ed.session
  if(s.getBreakpoints()[row])s.clearBreakpoint(row)
  else s.setBreakpoint(row,'marked')
@@ -225,7 +225,3 @@ function findTabs(){
  else toast('No matches')
  })
 }
-
-
-
-

@@ -36,6 +36,7 @@ function ask(message,buttons){
  return dialog.showMessageBoxSync(win,{message,buttons,cancelId:buttons.length-1,type:'question',noLink:true})
 }
 const api={
+ ...require('./workspace.cjs')(known,folders,test),
  ask, read,
  sample(){const path=p.join(__dirname,'Hello.java');known.add(path);return path},
  history(clear=false){
@@ -93,7 +94,15 @@ const api={
  result(status){if(test){fs.writeFileSync(p.join(app.getPath('temp'),'slate-test-status.txt'),status);app.exit()}}
 }
 ipcMain.handle('slate',(_,key,...args)=>{if(Object.hasOwn(api,key))return api[key](...args)})
-app.whenReady().then(()=>{
+if(!test&&!app.requestSingleInstanceLock())app.quit()
+else app.whenReady().then(()=>{
+ app.on('second-instance',(_,args,cwd)=>{
+  if(win.isMinimized())win.restore()
+  win.focus()
+  const files=args.slice(app.isPackaged?1:2).filter(x=>!x.startsWith('-')).map(x=>p.resolve(cwd,x)).filter(x=>fs.statSync(x,{throwIfNoEntry:false})?.isFile())
+  files.forEach(x=>known.add(x))
+  win.webContents.send('additional',files)
+ })
  Menu.setApplicationMenu(null)
  win=new BrowserWindow({width:1370,height:890,minWidth:750,minHeight:460,show:!test,backgroundColor:'#101219',titleBarStyle:'hidden',titleBarOverlay:{color:'#171a22',symbolColor:'#c9ccda',height:39},webPreferences:{preload:p.join(__dirname,'preload.js'),sandbox:true,backgroundThrottling:!test}})
  const wc=win.webContents
@@ -102,10 +111,6 @@ app.whenReady().then(()=>{
  win.on('close',e=>{if(!closing){e.preventDefault();wc.send('close')}})
  const paths=process.argv.slice(app.isPackaged?1:2).filter(x=>!x.startsWith('-')&&fs.statSync(x,{throwIfNoEntry:false})?.isFile()).map(x=>p.resolve(x))
  paths.forEach(x=>known.add(x))
- wc.once('did-finish-load',()=>wc.send('start',paths,test))
+ wc.once('did-finish-load',()=>wc.send('start',paths,test,test&&process.argv.includes('--resume-test')))
  win.loadFile('index.html')
 })
-
-
-
-
