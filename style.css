@@ -1,0 +1,36 @@
+*{box-sizing:border-box}body{margin:0;background:#101219;color:#bec4d3;font:13px 'Segoe UI';display:flex;flex-direction:column;height:100vh;user-select:none;--mint:#79e3cf;--line:#282c37}
+header,footer,#bar,#tools,#tabs,nav,section,#panes{display:flex;align-items:center}
+header{height:40px;padding:0 150px 0 13px;background:#171a22;border-bottom:1px solid var(--line);-webkit-app-region:drag}
+strong{font-size:15px;letter-spacing:.3px;color:white;margin:0 18px 0 8px}#title{margin:auto;color:#929bad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button,input{font:inherit;color:inherit;background:none;border:0;border-radius:5px;padding:6px 9px;white-space:nowrap;cursor:pointer;-webkit-app-region:no-drag}
+button:hover,#choices .selected{background:#2b3040;color:white}button:focus-visible{outline:1px solid var(--mint)}
+section,#panes{flex:1;min-height:0;align-items:stretch}aside{width:218px;background:#141720;border-right:1px solid var(--line);overflow:auto;resize:horizontal;min-width:145px;max-width:45vw;padding:0 8px}
+h3{font-size:10px;text-transform:uppercase;letter-spacing:1.55px;color:#919bae;padding:19px 9px 10px;margin:0;overflow:hidden;text-overflow:ellipsis}
+#opened{border-bottom:1px solid var(--line);padding-bottom:14px}
+aside button,#menu button,#choices button,#welcome div{display:flex;align-items:center;gap:9px;width:100%;text-align:left}
+aside button{overflow:hidden;padding:7px 9px}aside button.active{background:#232d37;color:var(--mint)}
+i,#tools button{font:16px 'Segoe Fluent Icons','Segoe MDL2 Assets';color:#999fbd}i{font-size:14px;color:#a89afc}
+main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+#bar{height:43px;background:#171a22;border-bottom:1px solid var(--line)}
+#tabs{overflow:auto;flex:1;height:100%;scrollbar-width:none}#tabs button{border-radius:0;height:100%;border-right:1px solid var(--line);padding:0 12px;display:flex;align-items:center;gap:10px}
+#tabs .active{box-shadow:inset 0 2px var(--mint);background:#101219;color:white}
+#tabs span{padding:1px 5px;border-radius:4px}#tabs span:hover{background:#41465a}#tools{padding:0 7px}
+#panes>div{flex:1;min-width:0}#right{border-left:2px solid #444d68}
+footer{height:28px;background:#191d28;font-size:12px;padding:0 9px;color:#aab3c9}footer button:first-child{color:var(--mint);margin-right:auto}
+#menu,dialog,#toast{position:fixed;z-index:200;background:#202430;border:1px solid #363d50;color:#d9deef;border-radius:9px;box-shadow:0 12px 40px #0007;padding:6px;max-height:80vh;overflow:auto}
+#menu{min-width:224px}kbd{margin-left:auto;color:#929eb6;font:12px 'Segoe UI';padding-left:22px}
+dialog{width:490px;margin:12vh auto auto;padding:10px}dialog::backdrop{background:#07091477}input{width:100%;background:#12151d;border:1px solid var(--mint);padding:10px;outline:none;margin-bottom:8px;cursor:text}#choices{overflow:auto;max-height:50vh}
+#toast{bottom:42px;right:18px;padding:12px 18px;max-width:65vw}
+#welcome{position:absolute;top:35%;left:50%;transform:translateX(-50%);color:#909bb3;pointer-events:none;z-index:5}#welcome b{display:block;color:#cad0df;font-size:21px;margin-bottom:18px;font-weight:500}#welcome div{margin:10px 0}
+[hidden]{display:none!important}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#373d4f;border-radius:6px}::-webkit-scrollbar-corner{background:transparent}
+#panes .ace_editor,#panes .ace_gutter{background:#101219;color:#d7dded;line-height:1.55}#panes .ace_gutter{color:#626e87}#panes .ace_active-line,#panes .ace_gutter-active-line{background:#191e2a}#panes .ace_cursor{color:var(--mint)}#panes .ace_keyword{color:#bd9cff}#panes .ace_string{color:#8adbc1}#panes .ace_comment{color:#78859e;font-style:italic}#panes .ace_selection{background:#36476b}#panes .marked{box-shadow:inset 4px 0 #79e3cf}
+@media print{body>*{display:none!important}body pre{display:block!important;white-space:pre-wrap;color:black;user-select:text}body{background:white;display:block;height:auto}}
+#panes .ace_storage,#panes .ace_storage.ace_type,#panes .ace_support.ace_type{color:#c4a4ff}
+#panes .ace_variable,#panes .ace_variable.ace_parameter{color:#abd5f9}
+#panes .ace_entity.ace_name.ace_function,#panes .ace_support.ace_function{color:#87cfff}
+#panes .ace_constant,#panes .ace_constant.ace_numeric{color:#ffbd88}
+#panes .ace_keyword.ace_operator{color:#b4adff}
+#panes .ace_identifier{color:#dae2f3}
+#panes .ace_editor .ace_search{background:#242937;color:#ccd5ea;border:1px solid #444d68}
+#panes .ace_search input{margin:0;color:#171923;background:#f0f3fa;width:220px}
+#panes .ace_search .ace_button.checked{background:#79e3cf;color:#141720}

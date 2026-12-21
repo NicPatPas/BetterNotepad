@@ -1,0 +1,4 @@
+node_modules/
+ace/
+*.log
+dist/
