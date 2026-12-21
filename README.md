@@ -29,3 +29,10 @@ Running Slate.exe --smoke starts the hidden integration test. Inspect slate-test
 On Windows with Node.js 22 installed, run npm ci, then npm start. Run npm test for the hidden editor integration test. The repository excludes generated dependencies and the Windows runtime.
 
 Open Hello.java with Ctrl+O. Ctrl+Shift+M lists common Java declarations from the first 50,000 lines. Type psvm, sout, fori or jclass and accept a completion. This is syntax-based assistance. No Java compiler or language server is included. Untitled buffers also use simple patterns to detect Java, JavaScript, Python and HTML. Click the language in the status bar to override detection.
+
+## Refactor
+
+- Put the cursor on a name and press Shift+F2. Rename matches whole identifiers with matching case. Code only skips comments and strings recognized by the active syntax highlighter. Turn it off to include plain text.
+- Ctrl+Shift+H previews literal single-line substitutions, including deletions. Choose a selection, the current document or all open tabs. Clear individual checkboxes to exclude matches. Narrow searches with more than 1,000 matches.
+- The Refactor menu also wraps selected text in parentheses, braces or quotes.
+- Review matches carefully. Identically named variables in different scopes can match. There is no compiler or scope analysis. Changes stay in memory until saved. Undo once per changed tab with Ctrl+Z.

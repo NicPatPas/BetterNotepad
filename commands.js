@@ -27,6 +27,13 @@ const groups={
  ['Find…',cmd('find'),'Ctrl+F'],['Replace…',cmd('replace'),'Ctrl+H'],['Find next',cmd('findnext'),'F3'],['Find previous',cmd('findprevious'),'Shift+F3'],
  ['Search open files…',findTabs,'Ctrl+Shift+F'],['Go to line…',go,'Ctrl+G'],
  ['Toggle bookmark',mark,'Ctrl+F2'],['Next bookmark',jump,'F2'],['Clear bookmarks',()=>ed.session.clearBreakpoints()]],
+ Refactor:[
+ ['Rename identifier…',()=>refactor(true),'Shift+F2'],
+ ['Replace with preview…',()=>refactor(false),'Ctrl+Shift+H'],
+ ['Wrap in parentheses',()=>wrapSelection('(',')')],
+ ['Wrap in braces',()=>wrapSelection('{','}')],
+ ['Wrap in double quotes',()=>wrapSelection('"','"')],
+ ['Wrap in single quotes',()=>wrapSelection("'","'")]],
  View:[
  ['Toggle sidebar',()=>{$('aside').hidden=!$('aside').hidden;resize()},'Ctrl+B'],['Split editor',toggleSplit,'Ctrl+\\'],
  ['Next tab',()=>activate(docs[(docs.indexOf(current())+1)%docs.length]),'Ctrl+Tab'],
@@ -50,10 +57,10 @@ for(let [n,items] of Object.entries(groups)){
  let b=btn($('nav'),n,()=>popup(items,b.getBoundingClientRect().left,38))
 }
 document.addEventListener('mousedown',e=>{if(!menu.contains(e.target))menu.hidden=true})
-$('#panes').oncontextmenu=e=>{e.preventDefault();popup(groups.Edit.slice(0,9),e.clientX,e.clientY)}
+$('#panes').oncontextmenu=e=>{e.preventDefault();popup([...groups.Refactor.slice(0,2),...groups.Edit.slice(0,9)],e.clientX,e.clientY)}
 window.addEventListener('keydown',e=>{
  if(e.key==='Escape')menu.hidden=true
- if(dialog.open||e.target.tagName==='INPUT')return
+ if(document.querySelector('dialog[open]')||e.target.tagName==='INPUT')return
  let key=(e.ctrlKey?'Ctrl+':'')+(e.altKey?'Alt+':'')+(e.shiftKey?'Shift+':'')+e.key.replace('Arrow','')
  let item=all.find(x=>x[2]?.toLowerCase()===key.toLowerCase())
  if(item){e.preventDefault();e.stopPropagation();menu.hidden=true;run(item[1])}
@@ -90,6 +97,27 @@ host.listen('start',async(paths,test)=>{
  await open(await call('sample'))
  await new Promise(r=>setTimeout(r,500))
  const java=current()
+ const opts={whole:true,exact:true,code:true}
+ const probe=create({path:'Probe.java',text:'int foo = 2; foo++; foobar++; // foo\nString msg = "foo";\n/* foo */ foo++;'})
+ await new Promise(r=>setTimeout(r,200))
+ const found=matches([probe],'foo',opts)
+ assert(found.length===3,'Java boundaries and exclusions '+found.length)
+ found[1].checked=false
+ const original=probe.s.getValue()
+ applyMatches(found,'amount')
+ assert(probe.s.getLine(0).startsWith('int amount = 2; foo++; foobar'),'selective changes')
+ ed.undo()
+ assert(probe.s.getValue()===original,'single undo')
+ assert(matches([probe],'foo',{...opts,selection:new Range(0,0,0,9)}).length===1,'selection')
+ assert(matches([probe,java],'String',opts).length===4,'multiple tabs')
+ await Promise.resolve()
+ assert(!probe.dirty,"undo clean")
+ await closeDoc(probe)
+ activate(java)
+ ed.gotoLine(7,14)
+ refactor()
+ assert(document.querySelectorAll('#review .results label').length===2,'review matches')
+ document.querySelector('#review #cancel').click()
  assert(java.mode.name==='java'&&java.s.getMode().$id==='ace/mode/java','Java mode')
  assert(java.s.getTokens(2).some(t=>t.type!=='text'&&t.value==='class'),'Java tokens')
  assert(javaSymbols(java.s).length===3,'Java symbols '+JSON.stringify(javaSymbols(java.s)))
@@ -101,8 +129,3 @@ host.listen('start',async(paths,test)=>{
  }catch(e){await call('result',String(e)+' '+e.stack)}
  }
 })
-
-
-
-
-
