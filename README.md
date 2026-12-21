@@ -1,3 +1,6 @@
+STILL IN WORK
+
+
 # BetterNotepad
 
 A Windows text editor for source files, notes and logs. Filter a noisy log into a separate tab, preview a rename across open files, or compare a draft with an earlier version before saving.
