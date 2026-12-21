@@ -6,7 +6,7 @@ function captureState(){
   root:workspace,active:docs.indexOf(current()),split,
   panes:editors.map(e=>docs.findIndex(d=>d.s===e.session)),
   tabs:docs.map(d=>({
-   path:d.path,name:d.name,dirty:d.dirty,
+   points:d.points,path:d.path,name:d.name,dirty:d.dirty,
    text:d.dirty||!d.path?d.s.getValue():undefined,
    hash:d.hash,enc:d.enc,manual:d.manual?d.mode.name:null,
    cursor:d.s.selection.getCursor(),scroll:d.s.getScrollTop(),
@@ -48,6 +48,7 @@ async function loadState(state){
   try{
    const data=tab.path&&!tab.dirty?await call('read',tab.path):tab
    const d=create(data)
+   d.points=tab.points
    if(!tab.path){d.name=tab.name;seq=Math.max(seq,Number(tab.name.split(' ').pop())||0)}
    d.recovered=d.dirty=!!tab.dirty
    const m=modes.modes.find(x=>x.name===tab.manual)

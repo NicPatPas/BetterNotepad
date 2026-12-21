@@ -57,3 +57,10 @@ Folder search reads saved files in a background worker. Filter extensions with j
 Comparison is read-only. The left side shows the original and the right side shows the current tab. Navigate changes and use Go to edit to return to the corresponding line. Comparison ignores line-ending style. It accepts up to four million characters and 60,000 lines combined. Very large changes may exceed the comparison time or edit limit.
 
 Tools also offers Insert local timestamp. No compiler is required.
+
+## Version 1.3
+
+- Ctrl+Shift+L opens Filter lines. Match literal text, exclude it, show only bookmarked lines or include two lines of surrounding context. Click a line to jump to it. Extract creates a separate unsaved document. Bookmark hits adds up to 10,000 matched lines without marking their context.
+- Ctrl+Alt+K opens Checkpoints. Name a text version, compare it or restore it in one undoable edit. Previewed replacements automatically capture the previous text when space allows. Each tab holds ten entries of up to one million UTF-16 code units each. New entries can replace the oldest automatic entry. Manual entries are protected. These are text copies, without undo history or encoding settings.
+- Checkpoints remain with open tabs across restarts when recovery is enabled. Explicitly closing a tab discards its checkpoints, including named ones. Saving the tab leaves them available.
+- Ctrl+Alt+J jumps between open tabs. Type hlj:7 for Hello.java at line 7. Use arrows to choose and Enter to jump.

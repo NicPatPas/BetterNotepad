@@ -57,6 +57,7 @@ function applyMatches(hits,replacement){
   throw Error('Text changed. Preview again.')
  const changed=new Set(selected.map(h=>h.d))
  for(const d of changed){
+  rememberText(d,"Before replacement",true)
   d.s.markUndoGroup()
   for(const h of selected.filter(h=>h.d===d).reverse()){
    d.s.replace(new Range(h.row,h.start,h.row,h.end),replacement)
@@ -158,4 +159,3 @@ function wrapSelection(left,right){
  if(ed.selection.isEmpty())return toast('Select text first')
  transform(t=>left+t+right)
 }
-

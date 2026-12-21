@@ -35,3 +35,12 @@
 .writing header{background:#101219;border:none}
 .writing header strong:after{content:'   /   Focus';font-weight:400;color:var(--mint)}
 .writing #welcome{display:none}
+.feature>.needle,.feature>input{margin-bottom:14px}
+.feature .hits .nearby{color:#939eb6}
+.feature .hits .chosen{background:#293b48;box-shadow:inset 3px 0 var(--mint)}
+.feature .hits button{font-family:Consolas,monospace;white-space:pre}
+.feature button:disabled{opacity:.42;cursor:default}
+.feature .points{margin-top:18px}
+.feature .points .line{padding:10px;background:#151923;border-radius:6px}
+.feature .points small{color:#a7b3cd}
+.feature .points b{color:var(--mint);white-space:nowrap}

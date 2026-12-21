@@ -5,6 +5,7 @@ const groups={
  ['New file',()=>create(),'Ctrl+N'],['Open files…',()=>choose(),'Ctrl+O'],['Open folder…',()=>choose(true),'Ctrl+Shift+O'],
  ['Reopen closed file',reopen,'Ctrl+Shift+T'],
  ['Quick open…',()=>folderSearch(true),'Ctrl+Alt+P'],
+ ['Checkpoints…',checkpoints,'Ctrl+Alt+K'],
  ['Toggle session recovery',toggleRecovery],
  ['Recent files…',async()=>{
  const paths=await call('history')
@@ -28,6 +29,8 @@ const groups={
  ['Format JSON',()=>transform(t=>JSON.stringify(JSON.parse(t),null,prefs.tabSize))]],
  Search:[
  ['Find…',cmd('find'),'Ctrl+F'],['Replace…',cmd('replace'),'Ctrl+H'],['Find next',cmd('findnext'),'F3'],['Find previous',cmd('findprevious'),'Shift+F3'],
+ ['Filter lines…',filterLines,'Ctrl+Shift+L'],
+ ['Jump to tab…',switchTab,'Ctrl+Alt+J'],
  ['Find in folder…',()=>folderSearch(false),'Ctrl+Alt+F'],
  ['Search open files…',findTabs,'Ctrl+Shift+F'],['Go to line…',go,'Ctrl+G'],
  ['Toggle bookmark',mark,'Ctrl+F2'],['Next bookmark',jump,'F2'],['Clear bookmarks',()=>{ed.session.clearBreakpoints();checkpoint()}]],
@@ -95,6 +98,7 @@ host.listen('start',async(paths,test,resume)=>{
   assert(current().dirty&&current().s.getValue()==='Recovered text!','restart with draft')
   assert(docs[0].dirty&&docs[0].path.endsWith('Hello.java'),'restart with file')
   assert(current().s.getBreakpoints()[0],'restart bookmark')
+ assert(current().points[0].text==='Recovered text','checkpoint across restart')
   await call('snapshot',null)
   await call('result','PASS restart')
   return
@@ -149,6 +153,29 @@ host.listen('start',async(paths,test,resume)=>{
  focusMode()
  assert(document.body.classList.contains('writing'),'focus mode')
  focusMode()
+ assert(fuzzyScore('Hello.java','hlj')<Infinity&&fuzzyScore('Hello.java','jhl')===Infinity,'fuzzy')
+ switchTab()
+ let finder=document.querySelector('dialog[open] input')
+ finder.value='hlj:7';finder.oninput()
+ document.querySelector('dialog[open] .chosen').click()
+ assert(current()===java&&ed.getCursorPosition().row===6,'tab switch')
+ assert(JSON.stringify(contextRows([1,3],2,5))==='[0,1,2,3,4]','merged context')
+ const lines=lineMatches(java.s,'GREET',false,false,false)
+ assert(lines.length===2&&lineMatches(java.s,'GREET',true,false,false).length===0,'line match')
+ assert(lineMatches(java.s,'GREET',false,true,false).length===java.s.getLength()-2,'inverse')
+ filterLines()
+ let filter=document.querySelector('dialog[open] .needle')
+ filter.value='greet';filter.dispatchEvent(new Event('input',{bubbles:true}))
+ await new Promise(r=>setTimeout(r,200))
+ document.querySelector('dialog[open] .pin').click()
+ assert(lineMatches(java.s,'',false,false,true).length===2,'bookmark hits')
+ const originalJava=java.s.getValue()
+ replaceDocument(java,'edited')
+ ed.undo()
+ assert(java.s.getValue()===originalJava,'undo restore')
+ await compare(false,{name:'Earlier',text:'earlier version'})
+ assert(document.querySelector('dialog[open] .focus'),'checkpoint compare')
+ document.querySelector('dialog[open]').close()
  const root=await call('fixture')
  const result=await call('search',{root,query:'greet',ext:'java',whole:true,exact:true})
  assert(result.rows.length===2,'folder search')
@@ -164,6 +191,7 @@ host.listen('start',async(paths,test,resume)=>{
  const unsaved=create()
  ed.insert('Recovered text')
  mark()
+ assert(rememberText(unsaved,'Draft'),'manual checkpoint')
  const state=captureState()
  state.tabs=state.tabs.slice(-2)
  state.active=1

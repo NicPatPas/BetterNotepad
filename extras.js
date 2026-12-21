@@ -55,10 +55,10 @@ async function folderSearch(names=false){
   }
  }
 }
-async function compare(disk=false){
+async function compare(disk=false,point=null){
  const d=current()
  if(disk&&!d.path)return toast('Save this tab first to compare it with disk.')
- const options=docs.filter(x=>x!==d)
+ const options=point?[point]:docs.filter(x=>x!==d)
  if(!disk&&!options.length){
   const [path]=await call('choose',false)
   if(!path)return
