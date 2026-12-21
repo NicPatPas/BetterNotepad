@@ -174,3 +174,5 @@ The packages below support installation and tooling. They are listed separately 
 | universalify | 0.1.2 | MIT |
 | wrappy | 1.0.2 | ISC |
 | yauzl | 2.10.0 | MIT |
+| pe-library | 2.0.3 | MIT |
+| resedit | 3.1.1 | MIT |

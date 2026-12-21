@@ -145,6 +145,7 @@ else
     })
     Menu.setApplicationMenu(null)
     win = new BrowserWindow({
+      icon: p.join(__dirname, 'icon.png'),
       width: 1370,
       height: 890,
       minWidth: 750,

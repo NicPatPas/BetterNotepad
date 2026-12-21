@@ -9,11 +9,26 @@ const runtime = path.dirname(require('electron'))
 const appDir = path.join(output, 'resources', 'app')
 fs.cpSync(runtime, output, { recursive: true })
 fs.renameSync(path.join(output, 'electron.exe'), path.join(output, 'BetterNotepad.exe'))
+const { Data, Resource, NtExecutable, NtExecutableResource } = require('resedit')
+const executable = path.join(output, 'BetterNotepad.exe')
+const binary = NtExecutable.from(fs.readFileSync(executable))
+const resources = NtExecutableResource.from(binary)
+const icons = Data.IconFile.from(fs.readFileSync('BetterNotepad.ico'))
+const [group] = Resource.IconGroupEntry.fromEntries(resources.entries)
+Resource.IconGroupEntry.replaceIconsForResource(
+  resources.entries,
+  group.id,
+  group.lang,
+  icons.icons.map((icon) => icon.data),
+)
+resources.outputResource(binary)
+fs.writeFileSync(executable, Buffer.from(binary.generate()))
 fs.mkdirSync(appDir, { recursive: true })
 
 const files = [
   'package.json',
   'index.html',
+  'icon.png',
   'Hello.java',
   'ace',
   'node_modules/diff',
