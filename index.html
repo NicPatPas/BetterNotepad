@@ -1,12 +1,73 @@
-<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"><title>Slate</title>
-<link rel="stylesheet" href="style.css">
-<header><svg width="26" height="26" viewBox="0 0 32 32"><path fill="#79e3cf" d="M3 16 13 3H29L19 16Z"/><path fill="#9285fa" d="M3 29 11 19H22L29 10V19L21 29Z"/></svg><strong>Slate</strong><nav></nav><span id="title"></span></header>
-<section><aside><h3>Open files</h3><div id="opened"></div><h3 id="root">Workspace</h3><div id="tree"></div></aside>
-<main><div id="bar"><div id="tabs"></div><div id="tools"></div></div>
-<div id="panes"><div id="left"></div><div id="right" hidden></div></div>
-<div id="welcome" hidden><b>Start typing</b><div>Open file <kbd>Ctrl O</kbd></div><div>Open folder <kbd>Ctrl Shift O</kbd></div><div>Commands <kbd>Ctrl Shift P</kbd></div></div>
-</main></section>
-<footer></footer><div id="menu" hidden></div><div id="toast" hidden></div>
-<dialog><input placeholder="Search commands" spellcheck="false"><div id="choices"></div></dialog>
-<script src="ace/ace.js"></script><script src="ace/ext-modelist.js"></script><script src="ace/ext-language_tools.js"></script><script src="ui.js"></script>
-<script src="code.js"></script><link rel="stylesheet" href="refactor.css"><script src="refactor.js"></script><link rel="stylesheet" href="extras.css"><script src="session.js"></script><script src="extras.js"></script><script src="productivity.js"></script><script src="commands.js"></script>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>BetterNotepad</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="refactor.css" />
+    <link rel="stylesheet" href="extras.css" />
+  </head>
+  <body>
+    <header>
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32">
+        <path
+          fill="#79e3cf"
+          fill-rule="evenodd"
+          d="M5 3h13a7 7 0 0 1 0 14H5zM11 8v4h7a2 2 0 0 0 0-4z"
+        />
+        <path
+          fill="#a198ff"
+          fill-rule="evenodd"
+          d="M5 16h15a7 7 0 0 1 0 14H5zM11 21v4h9a2 2 0 0 0 0-4z"
+        /></svg
+      ><strong>BetterNotepad</strong>
+      <nav></nav>
+      <span id="title"></span>
+    </header>
+    <section>
+      <aside>
+        <h3>Open files</h3>
+        <div id="opened"></div>
+        <h3 id="root">Workspace</h3>
+        <div id="tree"></div>
+      </aside>
+      <main>
+        <div id="bar">
+          <div id="tabs"></div>
+          <div id="tools"></div>
+        </div>
+        <div id="panes">
+          <div id="left"></div>
+          <div id="right" hidden></div>
+        </div>
+        <div id="welcome" hidden>
+          <b>Start typing</b>
+          <div>Open file <kbd>Ctrl O</kbd></div>
+          <div>Open folder <kbd>Ctrl Shift O</kbd></div>
+          <div>Commands <kbd>Ctrl Shift P</kbd></div>
+        </div>
+      </main>
+    </section>
+    <footer></footer>
+    <div id="menu" hidden></div>
+    <div id="toast" hidden></div>
+    <dialog>
+      <input placeholder="Search commands" spellcheck="false" />
+      <div id="choices"></div>
+    </dialog>
+    <script src="ace/ace.js"></script>
+    <script src="ace/ext-modelist.js"></script>
+    <script src="ace/ext-language_tools.js"></script>
+    <script src="ui.js"></script>
+    <script src="code.js"></script>
+    <script src="refactor.js"></script>
+    <script src="session.js"></script>
+    <script src="extras.js"></script>
+    <script src="productivity.js"></script>
+    <script src="commands.js"></script>
+  </body>
+</html>

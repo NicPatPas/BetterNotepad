@@ -1,23 +1,112 @@
-#review{width:min(790px,94vw);margin:auto;padding:21px;max-height:92vh}
-#review header{background:none;border:none;padding:0;height:auto;color:white;font-size:19px;font-weight:600;margin-bottom:16px;-webkit-app-region:no-drag}
-#review .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#review .fields input{margin-top:5px;border-color:#424b60;font:14px Consolas}
-#review .fields input:focus{border-color:var(--mint)}
-#review .options,#review label:has(input[type=checkbox]),#review .actions{display:flex;align-items:center;gap:8px}
-#review .options{gap:15px;margin:9px 0 12px;flex-wrap:wrap}
-#review select{background:#12151d;color:inherit;padding:6px;border:1px solid #414a61;border-radius:5px}
-#review small{color:#acb6cb;font-size:12px}
-#review input[type=checkbox]{width:auto;margin:0;accent-color:var(--mint)}
-#review .results{background:#12151d;padding:12px;max-height:39vh;overflow:auto;border-radius:6px}
-#review .results label{padding:5px;cursor:pointer;width:max-content;min-width:100%}
-#review .results label:hover{background:#252b3b}
-#review .results label:has(:not(:checked)[type=checkbox]){opacity:.55}
-#review h4{margin:8px 0;color:#baaaff}
-#review span{color:#8997b1;min-width:35px;text-align:right}
-#review code{white-space:pre;font:14px Consolas}
-#review del{background:#502c39;color:#ffafbb}
-#review ins{background:#14423e;color:#95f5db;text-decoration:none}
-#review .actions{justify-content:flex-end;margin-top:18px}
-#review #apply{background:var(--mint);color:#102522;font-weight:600;padding:8px 14px}
-#review #apply:disabled{opacity:.45}
-
+#review {
+  width: min(790px, 94vw);
+  margin: auto;
+  padding: 21px;
+  max-height: 92vh;
+}
+#review header {
+  background: none;
+  border: none;
+  padding: 0;
+  height: auto;
+  color: white;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  -webkit-app-region: no-drag;
+}
+#review .fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#review .fields input {
+  margin-top: 5px;
+  border-color: #424b60;
+  font: 14px Consolas;
+}
+#review .fields input:focus {
+  border-color: var(--mint);
+}
+#review .options,
+#review label:has(input[type='checkbox']),
+#review .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#review .options {
+  gap: 15px;
+  margin: 9px 0 12px;
+  flex-wrap: wrap;
+}
+#review select {
+  background: #12151d;
+  color: inherit;
+  padding: 6px;
+  border: 1px solid #414a61;
+  border-radius: 5px;
+}
+#review small {
+  color: #acb6cb;
+  font-size: 12px;
+}
+#review input[type='checkbox'] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--mint);
+}
+#review .results {
+  background: #12151d;
+  padding: 12px;
+  max-height: 39vh;
+  overflow: auto;
+  border-radius: 6px;
+}
+#review .results label {
+  padding: 5px;
+  cursor: pointer;
+  width: max-content;
+  min-width: 100%;
+}
+#review .results label:hover {
+  background: #252b3b;
+}
+#review .results label:has(:not(:checked)[type='checkbox']) {
+  opacity: 0.55;
+}
+#review h4 {
+  margin: 8px 0;
+  color: #baaaff;
+}
+#review span {
+  color: #8997b1;
+  min-width: 35px;
+  text-align: right;
+}
+#review code {
+  white-space: pre;
+  font: 14px Consolas;
+}
+#review del {
+  background: #502c39;
+  color: #ffafbb;
+}
+#review ins {
+  background: #14423e;
+  color: #95f5db;
+  text-decoration: none;
+}
+#review .actions {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+#review #apply {
+  background: var(--mint);
+  color: #102522;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+#review #apply:disabled {
+  opacity: 0.45;
+}

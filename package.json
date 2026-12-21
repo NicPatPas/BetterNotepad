@@ -1,17 +1,21 @@
 {
-  "name": "slate-editor",
-  "version": "1.3.0",
+  "name": "betternotepad",
+  "version": "1.4.0",
   "private": true,
-  "productName": "Slate",
+  "productName": "BetterNotepad",
   "main": "main.js",
   "scripts": {
     "postinstall": "node setup.cjs",
     "start": "electron .",
-    "test": "node test.cjs"
+    "test": "node test.cjs",
+    "build:win": "node build.cjs",
+    "screenshots": "node test.cjs --screenshots"
   },
   "dependencies": {
     "ace-builds": "^1.45.2",
     "diff": "^8.0.4",
     "electron": "^39.8.10"
-  }
+  },
+  "license": "MIT",
+  "description": "A Windows text editor for code, logs and notes"
 }

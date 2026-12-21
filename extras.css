@@ -1,46 +1,214 @@
-.feature{width:min(820px,94vw);margin:auto;padding:20px;max-height:92vh}
-.feature.wide{width:93vw}
-.feature .top,.feature .line,.feature form{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.feature .top{justify-content:space-between}
-.feature strong{font-size:18px;margin:0}
-.feature .top button{font-size:19px}
-.feature .root,.feature output{color:#a7b3cd;word-break:break-all}
-.feature .root{margin-bottom:14px}
-.feature output{margin-right:auto}
-.feature input{margin:0;cursor:text}
-.feature .ext{width:160px;border-color:#485066}
-.feature input[type=checkbox]{width:auto;accent-color:var(--mint)}
-.feature button{background:#303647}
-.feature button:hover{background:#424c66}
-.feature .primary{color:#102522;background:var(--mint);font-weight:600;padding:9px 14px}
-.feature .hits,.feature .diff{max-height:54vh;overflow:auto;margin-top:12px}
-.feature .hits button{display:block;width:100%;text-align:left;color:var(--mint);background:#151923;border-radius:0;border-bottom:1px solid #292f41;padding:10px;overflow:hidden;text-overflow:ellipsis}
-.feature .hits button:hover,.feature .hits button:focus{background:#2c3546;outline-offset:-2px}
-.feature code{display:block;color:#cad2df;overflow:hidden;text-overflow:ellipsis;margin-top:5px}
-.feature select{background:#131722;color:#dfdcff;border:1px solid #424964;padding:7px;max-width:38%}
-.feature .line b{overflow:hidden;text-overflow:ellipsis;flex:1}
-.feature .diff>div{border:1px solid #353f53;border-radius:7px;padding:8px;margin-bottom:12px;background:#12151d}
-.feature .diff .focus{border-color:var(--mint)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pair pre{font:14px/1.6 Consolas;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;color:#8490a8;user-select:text;margin:8px 0 0}
-.pair span{display:inline-block;width:100%;vertical-align:top}
-.removed{color:#ffbace;background:#442734}
-.added{color:#93ebd4;background:#153b37}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stats div{background:#141924;padding:16px;border-radius:8px}
-.stats b{display:block;font-size:23px;margin-top:10px;color:var(--mint)}
+.feature {
+  width: min(820px, 94vw);
+  margin: auto;
+  padding: 20px;
+  max-height: 92vh;
+}
+.feature.wide {
+  width: 93vw;
+}
+.feature .top,
+.feature .line,
+.feature form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.feature .top {
+  justify-content: space-between;
+}
+.feature strong {
+  font-size: 18px;
+  margin: 0;
+}
+.feature .top button {
+  font-size: 19px;
+}
+.feature .root,
+.feature output {
+  color: #a7b3cd;
+  word-break: break-all;
+}
+.feature .root {
+  margin-bottom: 14px;
+}
+.feature output {
+  margin-right: auto;
+}
+.feature input {
+  margin: 0;
+  cursor: text;
+}
+.feature .ext {
+  width: 160px;
+  border-color: #485066;
+}
+.feature input[type='checkbox'] {
+  width: auto;
+  accent-color: var(--mint);
+}
+.feature button {
+  background: #303647;
+}
+.feature button:hover {
+  background: #424c66;
+}
+.feature .primary {
+  color: #102522;
+  background: var(--mint);
+  font-weight: 600;
+  padding: 9px 14px;
+}
+.feature .hits,
+.feature .diff {
+  max-height: 54vh;
+  overflow: auto;
+  margin-top: 12px;
+}
+.feature .hits button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--mint);
+  background: #151923;
+  border-radius: 0;
+  border-bottom: 1px solid #292f41;
+  padding: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.feature .hits button:hover,
+.feature .hits button:focus {
+  background: #2c3546;
+  outline-offset: -2px;
+}
+.feature code {
+  display: block;
+  color: #cad2df;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 5px;
+}
+.feature select {
+  background: #131722;
+  color: #dfdcff;
+  border: 1px solid #424964;
+  padding: 7px;
+  max-width: 38%;
+}
+.feature .line b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.feature .diff > div {
+  border: 1px solid #353f53;
+  border-radius: 7px;
+  padding: 8px;
+  margin-bottom: 12px;
+  background: #12151d;
+}
+.feature .diff .focus {
+  border-color: var(--mint);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pair pre {
+  font: 14px/1.6 Consolas;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  color: #8490a8;
+  user-select: text;
+  margin: 8px 0 0;
+}
+.pair span {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+.removed {
+  color: #ffbace;
+  background: #442734;
+}
+.added {
+  color: #93ebd4;
+  background: #153b37;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.stats div {
+  background: #141924;
+  padding: 16px;
+  border-radius: 8px;
+}
+.stats b {
+  display: block;
+  font-size: 23px;
+  margin-top: 10px;
+  color: var(--mint);
+}
 
-.writing aside,.writing #bar,.writing nav,.writing footer{display:none}
-.writing #panes{margin:0 auto;width:min(100%,1040px)}
-.writing header{background:#101219;border:none}
-.writing header strong:after{content:'   /   Focus';font-weight:400;color:var(--mint)}
-.writing #welcome{display:none}
-.feature>.needle,.feature>input{margin-bottom:14px}
-.feature .hits .nearby{color:#939eb6}
-.feature .hits .chosen{background:#293b48;box-shadow:inset 3px 0 var(--mint)}
-.feature .hits button{font-family:Consolas,monospace;white-space:pre}
-.feature button:disabled{opacity:.42;cursor:default}
-.feature .points{margin-top:18px}
-.feature .points .line{padding:10px;background:#151923;border-radius:6px}
-.feature .points small{color:#a7b3cd}
-.feature .points b{color:var(--mint);white-space:nowrap}
+.writing aside,
+.writing #bar,
+.writing nav,
+.writing footer {
+  display: none;
+}
+.writing #panes {
+  margin: 0 auto;
+  width: min(100%, 1040px);
+}
+.writing header {
+  background: #101219;
+  border: none;
+}
+.writing header strong:after {
+  content: '   /   Focus';
+  font-weight: 400;
+  color: var(--mint);
+}
+.writing #welcome {
+  display: none;
+}
+.feature > .needle,
+.feature > input {
+  margin-bottom: 14px;
+}
+.feature .hits .nearby {
+  color: #939eb6;
+}
+.feature .hits .chosen {
+  background: #293b48;
+  box-shadow: inset 3px 0 var(--mint);
+}
+.feature .hits button {
+  font-family: Consolas, monospace;
+  white-space: pre;
+}
+.feature button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.feature .points {
+  margin-top: 18px;
+}
+.feature .points .line {
+  padding: 10px;
+  background: #151923;
+  border-radius: 6px;
+}
+.feature .points small {
+  color: #a7b3cd;
+}
+.feature .points b {
+  color: var(--mint);
+  white-space: nowrap;
+}
